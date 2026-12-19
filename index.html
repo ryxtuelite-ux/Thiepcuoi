@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Thiệp Cưới">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E💍%3C/text%3E%3C/svg%3E">
-<title>Thiệp Cưới Studio v9.1 · Kết hợp mẫu v7.6.1 + v8.7</title>
+<title>Thiệp Cưới Studio v9.4 · Tiêu đề rõ và cân đối</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -153,7 +153,7 @@ tr.new td{animation:flash 1.6s}
 </style>
 </head>
 <body>
-<header><h1>💍 Thiệp Cưới Studio</h1><small>v9.3 · 2 mẫu · nhập Excel trên máy tính · đồng bộ JSON</small>
+<header><h1>💍 Thiệp Cưới Studio</h1><small>v9.4 · 2 mẫu · tiêu đề nổi bật · đồng bộ JSON</small>
   <div class="tabs"><button class="tab" data-p="setup">① Thông tin cưới <span class="badge" id="setupBadge"></span></button><button class="tab" data-p="guests">② Khách mời & Thiệp <span class="badge ok" id="guestBadge">0</span></button></div>
 </header>
 
@@ -933,12 +933,14 @@ function draw87(cv,g){
  y+=G;
  const ey=y,CW=490;line(CX,ey+20,CX,ey+CH-16,.35,1.2);
  evs.forEach((it,i)=>{const ev=it.ev,cc=i?CX+258:CX-258;
-   text(evTitle(it),cc,ey+34,CW,30,24,{w:700,ls:6,col:acc});
-   text(dmy(ev.date)||'--.--.----',cc,ey+104,CW,62,40,{w:600});
-   text(evInfo(ev)||'—',cc,ey+148,CW,30,22,{w:600,col:acc});
-   text(lunarShort(ev),cc,ey+186,CW,25,20,{st:'italic',col:soft});
-   text(clean(ev.venue)||'(chưa nhập nơi tổ chức)',cc,ey+244,CW,36,26,{w:700});
-   wrapped(evAddr(it)||'(chưa nhập địa chỉ)',cc,ey+284,CW-20,26,20,{col:soft,ml:2})});
+   // Tiêu đề sự kiện: lớn, rõ nét, không giãn chữ quá mức; tự co nếu tên dài.
+   text(evTitle(it),cc,ey+48,CW-14,49,34,{f:'"Playfair Display",Georgia,serif',w:700,ls:1.1,col:acc});
+   line(cc-78,ey+66,cc+78,ey+66,.58,1.7,acc);
+   text(dmy(ev.date)||'--.--.----',cc,ey+130,CW,62,40,{w:600});
+   text(evInfo(ev)||'—',cc,ey+174,CW,30,22,{w:600,col:acc});
+   text(lunarShort(ev),cc,ey+210,CW,26,20,{st:'italic',col:soft});
+   text(clean(ev.venue)||'(chưa nhập nơi tổ chức)',cc,ey+260,CW-12,32,24,{f:'"Be Vietnam Pro",Arial,sans-serif',w:500});
+   wrapped(evAddr(it)||'(chưa nhập địa chỉ)',cc,ey+299,CW-20,26,20,{f:'"Be Vietnam Pro",Arial,sans-serif',w:400,col:soft,ml:2})});
  y=ey+CH;
  // ④ Lời kết
  if(hD){y+=G*.55+56;text('Rất hân hạnh được đón tiếp!',CX,y,920,58,36,{f:SCR,w:400,col:acc})}
